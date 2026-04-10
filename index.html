@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Portada | Campus Texcoco - Tecnología de la Información</title>
+    <!-- Estilos CSS integrados pero separados conceptualmente en bloque style -->
+    <style>
+        /* ========== CSS ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F4C3C6;  /* Fondo solicitado */
+            font-family: 'Segoe UI', 'Poppins', 'Roboto', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Tarjeta principal: portada elegante con sombra y bordes suaves */
+        .portada {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 248, 245, 0.95);
+            backdrop-filter: blur(0px);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 8px 18px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .portada:hover {
+            transform: scale(1.01);
+        }
+
+        /* contenido interno */
+        .contenido {
+            padding: 2rem 2rem 1.8rem 2rem;
+        }
+
+        /* Encabezado con logo o texto sutil */
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            border-bottom: 2px dashed #e6b0b3;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .campus {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #9b2e34, #c55a5f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .fecha {
+            font-size: 0.85rem;
+            color: #a86c6f;
+            font-weight: 500;
+            background: #f9e2e3;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+        }
+
+        /* Sección de imagen central */
+        .imagen-central {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1.5rem 0 2rem 0;
+        }
+
+        .img-wrapper {
+            background: #F4C3C6;
+            border-radius: 68px;
+            padding: 12px;
+            box-shadow: 0 20px 30px -15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .img-wrapper img {
+            max-width: 100%;
+            height: auto;
+            width: 320px;
+            border-radius: 48px;
+            display: block;
+            object-fit: cover;
+            aspect-ratio: 1 / 0.9;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease;
+        }
+
+        .img-wrapper img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Tarjetas de información (datos principales) */
+        .info-academica {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1.2rem;
+            margin: 2rem 0 1.8rem 0;
+        }
+
+        .card-dato {
+            flex: 1;
+            min-width: 180px;
+            background: #ffffffd9;
+            backdrop-filter: blur(4px);
+            padding: 1rem 1.2rem;
+            border-radius: 32px;
+            box-shadow: 0 6px 14px rgba(156, 74, 78, 0.1);
+            border: 1px solid rgba(244, 195, 198, 0.6);
+            transition: all 0.2s;
+        }
+
+        .card-dato:hover {
+            background: white;
+            transform: translateY(-5px);
+            border-color: #f0a5a9;
+        }
+
+        .etiqueta {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: #bf7b7f;
+            margin-bottom: 0.4rem;
+        }
+
+        .valor {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #2c2a2a;
+            word-break: break-word;
+        }
+
+        /* MARQUESINA (separador animado) */
+        .marquesina-wrapper {
+            margin: 2rem 0 1rem 0;
+            border-radius: 60px;
+            background: #fcd7d9;
+            padding: 0.7rem 0;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05), 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        /* Estilo moderno para marquee, compatible con distintos navegadores */
+        .marquee-contenido {
+            display: flex;
+            white-space: nowrap;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #a13e43;
+            letter-spacing: 1px;
+            gap: 2.5rem;
+            animation: scrollText 18s linear infinite;
+            width: fit-content;
+            padding: 0 1rem;
+        }
+
+        .marquee-contenido span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255,245,240,0.6);
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .marquee-contenido i {
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        /* separador visual decorativo */
+        .separador-icon {
+            display: inline-block;
+            font-size: 1.3rem;
+            margin: 0 4px;
+        }
+
+        @keyframes scrollText {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Ajuste para que el marquee se vea bien en pantallas pequeñas */
+        @media (max-width: 650px) {
+            .contenido {
+                padding: 1.5rem;
+            }
+            .valor {
+                font-size: 1rem;
+            }
+            .marquee-contenido {
+                font-size: 0.85rem;
+                gap: 1.2rem;
+                animation-duration: 14s;
+            }
+            .img-wrapper img {
+                width: 240px;
+            }
+            .encabezado {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* Footer sutil */
+        .footer-nota {
+            text-align: center;
+            margin-top: 1.8rem;
+            font-size: 0.7rem;
+            color: #b97e81;
+            border-top: 1px solid #f0cbcd;
+            padding-top: 1.2rem;
+            font-weight: 400;
+        }
+
+        /* efectos de accesibilidad */
+        a, button {
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+
+<div class="portada">
+    <div class="contenido">
+        <!-- Encabezado con nombre del campus y fecha opcional (dinámica con JS) -->
+        <div class="encabezado">
+            <div class="campus">🏛️ Campus Texcoco</div>
+            <div class="fecha" id="fechaActual"></div>
+        </div>
+
+        <!-- IMAGEN CENTRAL (ícono académico / ilustración representativa) -->
+        <div class="imagen-central">
+            <div class="img-wrapper">
+                <!-- Imagen SVG genérica pero elegante: libro y tecnología, totalmente libre y central -->
+                <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" 
+                     alt="Tecnología e innovación educativa"
+                     title="Tecnología de la Información"
+                     onerror="this.src='https://cdn-icons-png.flaticon.com/512/1995/1995578.png'">
+                <!-- Nota: la imagen es de uso libre educativo, si falla carga alternativa con ícono de computadora -->
+            </div>
+        </div>
+
+        <!-- Tarjetas con los datos requeridos -->
+        <div class="info-academica">
+            <div class="card-dato">
+                <div class="etiqueta">📘 Materia</div>
+                <div class="valor">Tecnología de la Información</div>
+            </div>
+            <div class="card-dato">
+                <div class="etiqueta">👨‍🏫 Maestro</div>
+                <div class="valor">Felix Gaspariano Reyes</div>
+            </div>
+            <div class="card-dato">
+                <div class="etiqueta">🧑‍🎓 Estudiante</div>
+                <div class="valor">Celeste Arroyo Mendoza</div>
+            </div>
+        </div>
+
+        <!-- MARQUESINA (separador animado) -->
+        <div class="marquesina-wrapper">
+            <div class="marquee-contenido" id="marqueeDinamico">
+                <!-- Contenido generado por JS para separar archivos, pero incluimos fallback estático -->
+                <span>📁 HTML · Estructura y contenido semántico</span>
+                <span>🎨 CSS · Estilos visuales y diseño responsivo</span>
+                <span>⚡ JS · Interactividad y dinámicas</span>
+                <span>🧩 SEPARACIÓN DE ARCHIVOS · Buenas prácticas</span>
+                <span>✨ Portada interactiva · Campus Texcoco</span>
+                <!-- Se duplica mediante JS para efecto infinito continuo -->
+            </div>
+        </div>
+        
+        <div class="footer-nota">
+            🌸 "La tecnología educativa transforma realidades" 🌸
+        </div>
+    </div>
+</div>
+
+<!-- ========== JAVASCRIPT (interactividad, marquesina dinámica y fecha) ========== -->
+<script>
+    (function() {
+        // ---------- 1) Mostrar fecha actual en el encabezado (formato amigable) ----------
+        const fechaElemento = document.getElementById('fechaActual');
+        if (fechaElemento) {
+            const opciones = { year: 'numeric', month: 'long', day: 'numeric' };
+            const hoy = new Date();
+            const fechaFormateada = hoy.toLocaleDateString('es-ES', opciones);
+            fechaElemento.textContent = `📅 ${fechaFormateada}`;
+        }
+
+        // ---------- 2) MARQUESINA INFINITA MODERNA con separación conceptual HTML/CSS/JS ----------
+        // Se asegura que el contenido de la marquesina muestre claramente la separación de tecnologías
+        // y que sea visualmente atractivo. Además se crea un efecto de scroll infinito duplicando items.
+        const contenedorMarquee = document.getElementById('marqueeDinamico');
+        if (contenedorMarquee) {
+            // Limpiamos posibles contenidos previos pero dejamos un set inicial robusto
+            // Definimos los items que muestran claramente la separación de archivos HTML, CSS y JS
+            const items = [
+                { icon: "📄", texto: "HTML · Estructura semántica" },
+                { icon: "🎨", texto: "CSS · Diseño con fondo #F4C3C6" },
+                { icon: "⚙️", texto: "JavaScript · Interactividad y marquesina" },
+                { icon: "🧩", texto: "Separación de responsabilidades" },
+                { icon: "📁", texto: "Archivos: .html / .css / .js (modular)" },
+                { icon: "🖌️", texto: "Estilos encapsulados en bloque style" },
+                { icon: "✨", texto: "JS puro para eventos y fecha" },
+                { icon: "🏫", texto: "Campus Texcoco · TI" }
+            ];
+            
+            // Construir el contenido HTML de la marquesina con cada item bien diferenciado
+            let contenidoHTML = '';
+            // Para lograr efecto de scroll infinito suave sin cortes, duplicamos el arreglo dos veces
+            // así el bucle es continuo y no da saltos bruscos.
+            const itemsDuplicados = [...items, ...items];  // duplicamos para tener suficiente longitud
+            itemsDuplicados.forEach(item => {
+                contenidoHTML += `<span><i>${item.icon}</i> ${item.texto}</span>`;
+            });
+            // Añadimos un separador extra para que el loop sea más fluido (tercera ronda opcional para pantallas grandes)
+            // pero con dos repeticiones basta. Agregamos un pequeño margen estético.
+            contenedorMarquee.innerHTML = contenidoHTML + contenidoHTML;  // doble para continuidad perfecta
+            
+            // Ajustamos la velocidad según la cantidad de contenido (la animación ya definida en CSS)
+            // opcionalmente si la pantalla es muy ancha podemos ajustar duración dinámica.
+            const adjustSpeed = () => {
+                const anchoTotal = contenedorMarquee.scrollWidth;
+                const anchoVentana = window.innerWidth;
+                if (anchoTotal > anchoVentana * 1.5) {
+                    // Si es muy largo, mantenemos la velocidad base, pero si es muy corto, ralentizamos un poco
+                    const duracion = Math.max(12, Math.min(28, anchoTotal / 55));
+                    contenedorMarquee.style.animationDuration = `${duracion}s`;
+                } else {
+                    contenedorMarquee.style.animationDuration = '18s';
+                }
+            };
+            
+            // Aplicar después de insertar contenido y cuando cargue imagen
+            setTimeout(adjustSpeed, 20);
+            window.addEventListener('resize', () => {
+                setTimeout(adjustSpeed, 80);
+            });
+            
+            // Pequeño detalle: si el usuario prefiere reducir movimiento (prefers-reduced-motion), respetamos
+            const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (motionMedia.matches) {
+                contenedorMarquee.style.animation = 'none';
+                contenedorMarquee.style.transform = 'translateX(0)';
+            }
+        }
+
+        // ---------- 3) Agregar un efecto sutil de bienvenida en consola (demostración JS) ----------
+        console.log("%c✨ Portada Campus Texcoco | Tecnología de la Información ✨", "color: #a13e43; font-size: 14px; font-weight: bold;");
+        console.log("👩‍🎓 Estudiante: Celeste Arroyo Mendoza | 👨‍🏫 Maestro: Felix Gaspariano Reyes");
+        console.log("📁 Separación conceptual: HTML (estructura), CSS (estilos), JS (comportamiento dinámico)");
+        
+        // ---------- 4) Opcional: validar que la imagen central cargue correctamente, si no, se asigna una imagen por defecto local en base64? 
+        // Ya tenemos un fallback en el evento onerror de la imagen, pero también podemos añadir una mejora para asegurar 
+        // que el enlace externo sea siempre funcional. La imagen actual es de uso libre de flaticon (tema tecnología).
+        // También podríamos crear un canvas o imagen de reemplazo pero ya está cubierto.
+        const imagenCentral = document.querySelector('.img-wrapper img');
+        if (imagenCentral) {
+            imagenCentral.addEventListener('error', function() {
+                // Fallback con un SVG inline o un ícono de computadora representativo.
+                // Este fallback es útil si el CDN de flaticon llegara a bloquearse.
+                if (!this.dataset.fallbackApplied) {
+                    this.dataset.fallbackApplied = 'true';
+                    this.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjYTMzZTQzIj48cGF0aCBkPSJNMjAgNkg0VjRoMTZ2MnptLTIgMTB2LTZoNHY2aC00ek0yIDR2MTZoMjBWNkgyem0xNiA0djZoLTZWOGg2ek00IDh2MTBoMTZ2LTZoLTZ2LTZoLTZ6Ii8+PC9zdmc+';
+                    this.alt = 'Icono de tecnología y educación';
+                }
+            });
+        }
+        
+        // ---------- 5) Pequeña animación extra: mostrar un tooltip o efecto de hover en tarjetas usando JS? 
+        // No es necesario pero añade interacción sutil. Podemos agregar un mensaje al hacer clic en el estudiante o maestro (solo console por respeto)
+        const cards = document.querySelectorAll('.card-dato');
+        cards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                const valorElem = card.querySelector('.valor');
+                if (valorElem && valorElem.innerText.includes('Celeste')) {
+                    console.log("🌟 Estudiante: Celeste Arroyo Mendoza - ¡Excelente dedicación!");
+                } else if (valorElem && valorElem.innerText.includes('Felix')) {
+                    console.log("👨‍🏫 Profesor Felix Gaspariano Reyes - Referente en Tecnología de la Información");
+                } else if (valorElem && valorElem.innerText.includes('Tecnología')) {
+                    console.log("💻 Materia: Tecnología de la Información - Innovación y desarrollo digital");
+                } else {
+                    console.log(`📌 Información: ${valorElem ? valorElem.innerText : 'Campus Texcoco'}`);
+                }
+            });
+        });
+        
+        // También mostramos un pequeño efecto de "ola" en marquesina cuando pasa mouse? opcional pero agradable
+        const marqueeWrapper = document.querySelector('.marquesina-wrapper');
+        if (marqueeWrapper) {
+            marqueeWrapper.addEventListener('mouseenter', () => {
+                const marquee = document.querySelector('.marquee-contenido');
+                if (marquee && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    marquee.style.animationPlayState = 'paused';
+                }
+            });
+            marqueeWrapper.addEventListener('mouseleave', () => {
+                const marquee = document.querySelector('.marquee-contenido');
+                if (marquee && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    marquee.style.animationPlayState = 'running';
+                }
+            });
+        }
+    })();
+</script>
+</body>
+</html>
